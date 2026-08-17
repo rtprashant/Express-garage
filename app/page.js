@@ -1,69 +1,78 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useState } from "react";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import MobileActionBar from "@/components/layout/MobileActionBar";
+import HeroSection from "@/components/home/HeroSection";
+import TrustStrip from "@/components/home/TrustStrip";
+import ServicesSection from "@/components/home/ServicesSection";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
+import HowItWorks from "@/components/home/HowItWorks";
+import ReviewsSection from "@/components/home/ReviewsSection";
+import LocationSection from "@/components/home/LocationSection";
+import BookingEngine from "@/components/booking/BookingEngine";
+
+export default function HomePage() {
+  const [activeBookingService, setActiveBookingService] = useState("car-service");
+
+  const scrollToBooking = (serviceId = null) => {
+    if (serviceId) {
+      setActiveBookingService(serviceId);
+    }
+    const element = document.getElementById("booking-section");
+    if (element) {
+      const offset = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="flex flex-col min-h-screen bg-[#090b0e] text-white selection:bg-red-600 selection:text-white">
+      {/* Sticky Navigation */}
+      <Navbar onBookServiceClick={() => scrollToBooking()} />
+
+      {/* Main Content Sections */}
+      <main className="flex-1">
+        {/* 1. Hero Section */}
+        <HeroSection onBookClick={() => scrollToBooking()} />
+
+        {/* 2. Trust & Social Proof Strip */}
+        <TrustStrip />
+
+        {/* 3. Services Showcase */}
+        <ServicesSection
+          onSelectServiceToBook={(serviceId) => scrollToBooking(serviceId)}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* 4. Interactive Booking Engine (Core Feature) */}
+        <section id="booking-section" className="py-20 px-4 sm:px-6 lg:px-8 relative bg-gradient-to-b from-transparent via-[#0b0e14] to-transparent">
+          <BookingEngine initialServiceId={activeBookingService} />
+        </section>
+
+        {/* 5. Why Choose Express Garage */}
+        <WhyChooseUs />
+
+        {/* 6. How It Works 3-Step Flow */}
+        <HowItWorks />
+
+        {/* 7. Customer Reviews & Google Rating Proof */}
+        <ReviewsSection />
+
+        {/* 8. Location, Directions & Working Hours */}
+        <LocationSection />
       </main>
+
+      {/* Comprehensive Footer */}
+      <Footer />
+
+      {/* Mobile Sticky Action Bar */}
+      <MobileActionBar onBookClick={() => scrollToBooking()} />
     </div>
   );
 }
